@@ -1,0 +1,25 @@
+<h2>Invoices</h2>
+
+<table border="1">
+
+<tr>
+<th>ID</th>
+<th>Invoice</th>
+<th>Vendor</th>
+<th>Total</th>
+<th>View</th>
+</tr>
+
+{% for inv in invoices %}
+
+<tr>
+<td>{{inv._id}}</td>
+<td>{{inv.data.invoice_number}}</td>
+<td>{{inv.data.vendor_name}}</td>
+<td>{{inv.data.total_amount}}</td>
+<td><a href="/invoice/{{inv._id}}">View</a></td>
+</tr>
+
+{% endfor %}
+
+</table>
