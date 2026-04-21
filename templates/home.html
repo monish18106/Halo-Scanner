@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halo Scanner — Invoice OCR Powered by OCR & AI</title>
+    <meta name="description" content="Extract data from invoices instantly with Halo Scanner's OCR & AI engine. Precision extraction at lightning speed." />
+    <meta name="author" content="Halo Scanner" />
+    <meta property="og:title" content="Halo Scanner — Invoice OCR Powered by OCR & AI" />
+    <meta property="og:description" content="Extract data from invoices instantly with Halo Scanner's OCR & AI engine." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@HaloScanner" />
+    
+    <link rel="stylesheet" href="../static/css/home.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="page-glow"></div>
+    <div class="bg-particles" aria-hidden="true">
+        <span data-tone="gold" style="--left: 5%; --delay: -2s; --duration: 14s;"></span>
+        <span data-tone="aqua" style="--left: 12%; --delay: -3.5s; --duration: 11s;"></span>
+        <span data-tone="gold" style="--left: 22%; --delay: -1.2s; --duration: 13s;"></span>
+        <span data-tone="aqua" style="--left: 34%; --delay: -4.1s; --duration: 12s;"></span>
+        <span data-tone="gold" style="--left: 46%; --delay: -2.6s; --duration: 15s;"></span>
+        <span data-tone="aqua" style="--left: 55%; --delay: -3.3s; --duration: 10.5s;"></span>
+        <span data-tone="gold" style="--left: 64%; --delay: -1.8s; --duration: 12.8s;"></span>
+        <span data-tone="aqua" style="--left: 73%; --delay: -4.6s; --duration: 11.8s;"></span>
+        <span data-tone="gold" style="--left: 82%; --delay: -2.9s; --duration: 14.2s;"></span>
+        <span data-tone="aqua" style="--left: 90%; --delay: -3.8s; --duration: 13s;"></span>
+    </div>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <a class="logo" href="/">
+                    <svg class="logo-icon skull-logo" viewBox="0 0 100 120" fill="none">
+                        <defs>
+                            <style>
+                                @keyframes burnFlame {
+                                    0%, 100% { transform: scaleY(0.8) translateY(2px); opacity: 0.8; }
+                                    50% { transform: scaleY(1.1) translateY(-3px); opacity: 1; }
+                                }
+                                .flame1 { animation: burnFlame 1.2s ease-in-out infinite; transform-origin: 50% 100%; }
+                                .flame2 { animation: burnFlame 1.5s ease-in-out infinite 0.3s; transform-origin: 50% 100%; }
+                                .flame3 { animation: burnFlame 1.3s ease-in-out infinite 0.6s; transform-origin: 50% 100%; }
+                            </style>
+                        </defs>
+                        <!-- Skull -->
+                        <circle cx="50" cy="35" r="25" fill="none" stroke="url(#primaryGrad)" stroke-width="2"/>
+                        <!-- Eye sockets -->
+                        <circle cx="40" cy="30" r="5" fill="none" stroke="url(#primaryGrad)" stroke-width="1.5"/>
+                        <circle cx="60" cy="30" r="5" fill="none" stroke="url(#primaryGrad)" stroke-width="1.5"/>
+                        <g class="flame1">
+                            <path d="M 35 55 Q 35 45 40 40 Q 38 50 35 55" fill="url(#fireGrad)" opacity="0.9"/>
+                        </g>
+                        <g class="flame2">
+                            <path d="M 50 55 Q 50 42 55 35 Q 53 48 50 55" fill="url(#fireGrad)" opacity="0.85"/>
+                        </g>
+                        <g class="flame3">
+                            <path d="M 65 55 Q 65 45 60 40 Q 62 50 65 55" fill="url(#fireGrad)" opacity="0.88"/>
+                        </g>
+                        <defs>
+                            <linearGradient id="primaryGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#00D9FF;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#0099FF;stop-opacity:1" />
+                            </linearGradient>
+                            <linearGradient id="fireGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+                                <stop offset="0%" style="stop-color:#00D9FF;stop-opacity:1" />
+                                <stop offset="50%" style="stop-color:#1E90FF;stop-opacity:0.8" />
+                                <stop offset="100%" style="stop-color:#0099FF;stop-opacity:0.4" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <span>Halo<span class="text-primary">Scanner</span></span>
+                </a>
+                <div class="nav-links hidden-mobile">
+                    <a href="#features">Features</a>
+                    <a href="#how-it-works">How It Works</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-grid"></div>
+        <div class="hero-bg-logo"></div>
+        <div class="hero-glow"></div>
+
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge fade-in" style="animation-delay: 0.2s">
+                    <span>Powered by OCR & AI</span>
+                </div>
+
+                <h1 class="hero-title fade-in" style="animation-delay: 0.4s">
+                    Extract Data<br>
+                    <span class="text-gradient">From Invoices</span><br>
+                    Instantly
+                </h1>
+
+                <p class="hero-description fade-in" style="animation-delay: 0.6s">
+                    Upload any invoice — scanned, photographed, or PDF — and our AI extracts 
+                    every line item, total, and vendor detail in seconds.
+                </p>
+
+                <div class="fade-in" style="animation-delay: 0.8s">
+                    <button class="btn btn-primary" id="getStartedBtn" data-scroll-target="dashboard-section">
+                        Get Started
+                    </button>
+                </div>
+
+                <div class="hero-image-wrapper fade-in" style="animation-delay: 1s">
+                    <div class="hero-image">
+                        <img src="../static/assets/vc.jpeg" alt="Invoice OCR scanning visualization" class="invoice-img">
+                        <div class="scan-line"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <div class="features-bg"></div>
+        <div class="container">
+            <div class="section-title fade-in-up">
+                <h2>Built for <span class="text-gradient">Stability & Compatibility</span></h2>
+                <p>Everything you need to automate invoice processing at scale.</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                        </svg>
+                    </div>
+                    <h3>Multi-Format Support</h3>
+                    <p>PDF, JPEG, PNG, TIFF — scan any invoice format with pixel-perfect accuracy.</p>
+                </div>
+
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="12 22 12 12"></polyline>
+                            <path d="M17 5H7c-1 0-2 1-2 2v3c0 1 1 2 2 2h10c1 0 2-1 2-2V7c0-1-1-2-2-2z"></path>
+                        </svg>
+                    </div>
+                    <h3>Balanced OCR Enhanced Engine</h3>
+                    <p>Extracts Multiple Times for Poor Image Quality. Improves Accuracy.</p>
+                </div>
+
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="2" x2="12" y2="22"></line>
+                            <polyline points="19 5 9 15 19 25"></polyline>
+                        </svg>
+                    </div>
+                    <h3>GSTIN Pattern Recognition & Smart Analysis</h3>
+                    <p>Track patterns, vendor history, and anomalies automatically.</p>
+                </div>
+
+                <div class="feature-card fade-in-up">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 9l6-6 6 6M3 15h18M9 12v9M15 12v9"></path>
+                        </svg>
+                    </div>
+                    <h3>Generate JSON And Pdf Report</h3>
+                    <p>JSON for future Usecases and Storing Purposes! And Report to understand invoices!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-section" id="how-it-works">
+        <div class="container">
+            <div class="section-title fade-in-up">
+                <h2>Four Steps. <span class="text-gradient">Zero Hassle.</span></h2>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-card fade-in-up">
+                    <div class="step-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                    </div>
+                    <span class="step-number">01</span>
+                    <h3>Upload</h3>
+                    <p>Drag & drop invoices or connect your email. We accept all major formats.</p>
+                </div>
+
+                <div class="step-card fade-in-up">
+                    <div class="step-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 7h16M4 12h16M4 17h16"></path>
+                        </svg>
+                    </div>
+                    <span class="step-number">02</span>
+                    <h3>Balanced And Enhanced OCR Text Extraction</h3>
+                    <p>Our OCR engine scans and extracts every text element with precision.</p>
+                </div>
+
+                <div class="step-card fade-in-up">
+                    <div class="step-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="1"></circle>
+                            <path d="M12 1v6m11 5h-6M1 12v6"></path>
+                        </svg>
+                    </div>
+                    <span class="step-number">03</span>
+                    <h3>AI Processes</h3>
+                    <p>AI classifies, validates, and structures the extracted data with understanding.</p>
+                </div>
+
+                <div class="step-card fade-in-up">
+                    <div class="step-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10l5 5 5-5"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                    </div>
+                    <span class="step-number">04</span>
+                    <h3>Export</h3>
+                    <p>Get structured JSON and PDF reports or push directly to your software.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section class="dashboard-section" id="dashboard-section">
+        <div class="container">
+            <div class="dashboard-content">
+                <button class="btn btn-dashboard" id="dashboardBtn">
+                    <span>Go to Dashboard</span>
+                    <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </button>
+                <div class="particles-container"></div>
+            </div>
+        </div>
+    </section>
+
+    <script src="../static/js/home.js"></script>
+</body>
+</html>

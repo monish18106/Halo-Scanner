@@ -1,9 +1,188 @@
-<h2>Upload Invoice</h2>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Invoice - Halo Scanner</title>
+    <link rel="stylesheet" href="../static/css/upload.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="page-glow"></div>
+    <div class="bg-particles" aria-hidden="true">
+        <span data-tone="gold" style="--left: 5%; --delay: -2s; --duration: 14s;"></span>
+        <span data-tone="aqua" style="--left: 12%; --delay: -3.5s; --duration: 11s;"></span>
+        <span data-tone="gold" style="--left: 22%; --delay: -1.2s; --duration: 13s;"></span>
+        <span data-tone="aqua" style="--left: 34%; --delay: -4.1s; --duration: 12s;"></span>
+        <span data-tone="gold" style="--left: 46%; --delay: -2.6s; --duration: 15s;"></span>
+        <span data-tone="aqua" style="--left: 55%; --delay: -3.3s; --duration: 10.5s;"></span>
+        <span data-tone="gold" style="--left: 64%; --delay: -1.8s; --duration: 12.8s;"></span>
+        <span data-tone="aqua" style="--left: 73%; --delay: -4.6s; --duration: 11.8s;"></span>
+        <span data-tone="gold" style="--left: 82%; --delay: -2.9s; --duration: 14.2s;"></span>
+        <span data-tone="aqua" style="--left: 90%; --delay: -3.8s; --duration: 13s;"></span>
+    </div>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <a class="logo" href="/">
+                    <svg class="logo-icon skull-logo" viewBox="0 0 100 120" fill="none">
+                        <defs>
+                            <style>
+                                @keyframes burnFlame {
+                                    0%, 100% { transform: scaleY(0.8) translateY(2px); opacity: 0.8; }
+                                    50% { transform: scaleY(1.1) translateY(-3px); opacity: 1; }
+                                }
+                                .flame1 { animation: burnFlame 1.2s ease-in-out infinite; transform-origin: 50% 100%; }
+                                .flame2 { animation: burnFlame 1.5s ease-in-out infinite 0.3s; transform-origin: 50% 100%; }
+                                .flame3 { animation: burnFlame 1.3s ease-in-out infinite 0.6s; transform-origin: 50% 100%; }
+                            </style>
+                        </defs>
+                        <!-- Skull -->
+                        <circle cx="50" cy="35" r="25" fill="none" stroke="url(#primaryGrad)" stroke-width="2"/>
+                        <!-- Eye sockets -->
+                        <circle cx="40" cy="30" r="5" fill="none" stroke="url(#primaryGrad)" stroke-width="1.5"/>
+                        <circle cx="60" cy="30" r="5" fill="none" stroke="url(#primaryGrad)" stroke-width="1.5"/>
+                        <g class="flame1">
+                            <path d="M 35 55 Q 35 45 40 40 Q 38 50 35 55" fill="url(#fireGrad)" opacity="0.9"/>
+                        </g>
+                        <g class="flame2">
+                            <path d="M 50 55 Q 50 42 55 35 Q 53 48 50 55" fill="url(#fireGrad)" opacity="0.85"/>
+                        </g>
+                        <g class="flame3">
+                            <path d="M 65 55 Q 65 45 60 40 Q 62 50 65 55" fill="url(#fireGrad)" opacity="0.88"/>
+                        </g>
+                        <defs>
+                            <linearGradient id="primaryGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#00D9FF;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#0099FF;stop-opacity:1" />
+                            </linearGradient>
+                            <linearGradient id="fireGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+                                <stop offset="0%" style="stop-color:#00D9FF;stop-opacity:1" />
+                                <stop offset="50%" style="stop-color:#1E90FF;stop-opacity:0.8" />
+                                <stop offset="100%" style="stop-color:#0099FF;stop-opacity:0.4" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <span>Halo<span class="text-primary">Scanner</span></span>
+                </a>
+                <div class="nav-links">
+                    <a href="/">Home</a>
+                    <a href="/dashboard">Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </nav>
 
-<form action="/upload" method="post" enctype="multipart/form-data">
+    <!-- Hero Section -->
+    <section class="upload-hero">
+        <div class="background-animation"></div>
+        <div class="container">
+            <div class="upload-content">
+                <h1 class="upload-title fade-in">Upload Your Invoice</h1>
+                <p class="upload-subtitle fade-in">Drag & drop or click to select. We'll extract the data instantly.</p>
+            </div>
+        </div>
+    </section>
 
-<input type="file" name="file">
+    <!-- Main Upload Area -->
+    <section class="upload-section">
+        <div class="container">
+            <div class="upload-wrapper">
+                <!-- Drag Drop Zone -->
+                <div class="drag-drop-zone" id="dragDropZone">
+                    <div class="drag-drop-content">
+                        <div class="upload-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                        </div>
+                        <h2 class="drag-title">Drop Your Invoice Here</h2>
+                        <p class="drag-subtitle">or <span class="click-text">click to browse</span></p>
+                        <p class="drag-formats">Supports: PDF, PNG, JPG, TIFF, DOCX, XLSX</p>
+                    </div>
+                    <input type="file" id="fileInput" name="file" accept=".pdf,.png,.jpg,.jpeg,.tiff,.webp,.heic,.heif,.docx,.doc,.xlsx,.xls" style="display: none;">
+                </div>
 
-<button type="submit">Upload</button>
+                <!-- File Preview -->
+                <div class="file-preview" id="filePreview" style="display: none;">
+                    <div class="preview-content">
+                        <div class="preview-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                            </svg>
+                        </div>
+                        <div class="preview-info">
+                            <p class="preview-name" id="previewName">file.pdf</p>
+                            <p class="preview-size" id="previewSize">0 MB</p>
+                        </div>
+                        <button class="btn-remove" id="removeFile">×</button>
+                    </div>
+                </div>
 
-</form>
+                <!-- Upload Button -->
+                <div class="upload-actions" id="uploadActions" style="display: none;">
+                    <button class="btn btn-primary" id="uploadBtn">Extract Data</button>
+                    <button class="btn btn-secondary" id="changeFileBtn">Choose Another File</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Processing Section -->
+    <div id="processingSection" style="display: none;" class="processing-overlay">
+        <div class="processing-content">
+            <div class="processing-spinner">
+                <div class="spinner-ring"></div>
+                <div class="spinner-ring"></div>
+                <div class="spinner-ring"></div>
+            </div>
+            <h2 id="processingText">Processing your invoice...</h2>
+            <p class="processing-subtext">This may take a few moments</p>
+        </div>
+    </div>
+
+    <!-- Error Section -->
+    <div id="errorSection" style="display: none;" class="error-overlay">
+        <div class="error-content card">
+            <div class="error-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+            </div>
+            <h2>Error Processing File</h2>
+            <p id="errorMessage"></p>
+            <button class="btn btn-primary" id="retryBtn">Try Again</button>
+        </div>
+    </div>
+
+    <!-- Result Section -->
+    <div id="resultSection" style="display: none;" class="result-section">
+        <div class="container">
+            <div class="result-content">
+                <div class="result-header">
+                    <h2>Extraction Complete</h2>
+                    <button class="btn btn-secondary" id="uploadAnotherBtn">Upload Another</button>
+                </div>
+                
+                <div id="resultData"></div>
+                
+                <div class="download-section">
+                    <h3>Download Results</h3>
+                    <div class="download-buttons">
+                        <button class="btn btn-primary" id="downloadJSON">Download JSON</button>
+                        <button class="btn btn-primary" id="downloadPDF">Download PDF</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../static/js/upload.js"></script>
+</body>
+</html>

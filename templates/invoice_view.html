@@ -1,17 +1,367 @@
-<h2>Invoice Details</h2>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice Details — Halo Scanner</title>
+    <link rel="stylesheet" href="../static/css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="page-glow"></div>
 
-<ul>
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <a class="logo" href="/">
+                    <svg class="logo-icon skull-logo" viewBox="0 0 100 120" fill="none">
+                        <defs>
+                            <style>
+                                @keyframes burnFlame {
+                                    0%, 100% { transform: scaleY(0.8) translateY(2px); opacity: 0.8; }
+                                    50% { transform: scaleY(1.1) translateY(-3px); opacity: 1; }
+                                }
+                                .flame1 { animation: burnFlame 1.2s ease-in-out infinite; transform-origin: 50% 100%; }
+                                .flame2 { animation: burnFlame 1.5s ease-in-out infinite 0.3s; transform-origin: 50% 100%; }
+                                .flame3 { animation: burnFlame 1.3s ease-in-out infinite 0.6s; transform-origin: 50% 100%; }
+                            </style>
+                        </defs>
+                        <!-- Skull -->
+                        <circle cx="50" cy="35" r="25" fill="none" stroke="url(#primaryGrad)" stroke-width="2"/>
+                        <!-- Eye sockets -->
+                        <circle cx="40" cy="30" r="5" fill="none" stroke="url(#primaryGrad)" stroke-width="1.5"/>
+                        <circle cx="60" cy="30" r="5" fill="none" stroke="url(#primaryGrad)" stroke-width="1.5"/>
+                        <g class="flame1">
+                            <path d="M 35 55 Q 35 45 40 40 Q 38 50 35 55" fill="url(#fireGrad)" opacity="0.9"/>
+                        </g>
+                        <g class="flame2">
+                            <path d="M 50 55 Q 50 42 55 35 Q 53 48 50 55" fill="url(#fireGrad)" opacity="0.85"/>
+                        </g>
+                        <g class="flame3">
+                            <path d="M 65 55 Q 65 45 60 40 Q 62 50 65 55" fill="url(#fireGrad)" opacity="0.88"/>
+                        </g>
+                        <defs>
+                            <linearGradient id="primaryGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#00D9FF;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#0099FF;stop-opacity:1" />
+                            </linearGradient>
+                            <linearGradient id="fireGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+                                <stop offset="0%" style="stop-color:#00D9FF;stop-opacity:1" />
+                                <stop offset="50%" style="stop-color:#1E90FF;stop-opacity:0.8" />
+                                <stop offset="100%" style="stop-color:#0099FF;stop-opacity:0.4" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <span>Halo<span class="text-primary">Scanner</span></span>
+                </a>
+                <div class="nav-links">
+                    <a href="/">Home</a>
+                    <a href="/upload_page">Upload</a>
+                    <a href="/dashboard">Dashboard</a>
+                    <a href="/dashboard/history">History</a>
+                </div>
+            </div>
+        </div>
+    </nav>
 
-<li>Invoice Number: {{invoice.data.invoice_number}}</li>
+    <main class="dashboard-container container">
+        <section class="hero-panel fade-in">
+            <p class="eyebrow">Full Extraction</p>
+            <h1>Invoice Details</h1>
+            <p class="hero-subtitle">Everything captured by InvoScanAI for this invoice, from combined summaries to per-page insights.</p>
+            <div class="hero-actions">
+                <a href="/dashboard" class="btn btn-outline">Back to Dashboard</a>
+                <a href="/dashboard/history" class="btn btn-outline">View History</a>
+                <a href="/upload_page" class="btn btn-primary">Upload Invoice</a>
+            </div>
+            <div class="meta-grid">
+                <div class="meta-card">
+                    <span class="meta-label">Source File</span>
+                    <span class="meta-value meta-value-sm">{{ invoice.source_file or '-' }}</span>
+                </div>
+                <div class="meta-card">
+                    <span class="meta-label">Total Pages</span>
+                    <span class="meta-value">{{ invoice.total_pages }}</span>
+                </div>
+                <div class="meta-card">
+                    <span class="meta-label">GSTIN Summary</span>
+                    {% if invoice.gstin_summary and invoice.gstin_summary.found %}
+                    <span class="meta-pill">Found</span>
+                    <p class="meta-note">{{ invoice.gstin_summary.gstins | join(', ') }}</p>
+                    <p class="meta-note">{{ 'Valid' if invoice.gstin_summary.all_valid else 'Invalid format' }}</p>
+                    {% elif invoice.gstin_summary %}
+                    <span class="meta-pill pill-muted">Missing</span>
+                    <p class="meta-note">GSTIN not present</p>
+                    {% else %}
+                    <span class="meta-pill pill-muted">No data</span>
+                    {% endif %}
+                </div>
+            </div>
+        </section>
 
-<li>Date: {{invoice.data.invoice_date}}</li>
+        <section class="detail-grid">
+            <div class="detail-card stretch">
+                <div class="section-head">
+                    <div>
+                        <p class="eyebrow">Aggregated View</p>
+                        <h2>Combined Data (All Pages)</h2>
+                    </div>
+                </div>
+                <div class="invoice-box">
+                    <div class="info-columns">
+                        <div class="invoice-section">
+                            <h3>Basic Info</h3>
+                            <p><strong>Invoice Number:</strong> {{ invoice.flat.invoice_number or '-' }}</p>
+                            <p><strong>Invoice Date:</strong> {{ invoice.flat.invoice_date or '-' }}</p>
+                        </div>
 
-<li>Vendor: {{invoice.data.vendor_name}}</li>
+                        <div class="invoice-section">
+                            <h3>Vendor</h3>
+                            <p><strong>Name:</strong> {{ invoice.flat.vendor_name or '-' }}</p>
+                            <p><strong>Address:</strong> {{ invoice.flat.vendor_address or '-' }}</p>
+                            <p><strong>GSTIN:</strong> {{ invoice.flat.vendor_gstin or '-' }}</p>
+                        </div>
 
-<li>Vendor GSTIN: {{invoice.data.vendor_gstin}}</li>
+                        <div class="invoice-section">
+                            <h3>Buyer</h3>
+                            <p><strong>Name:</strong> {{ invoice.flat.buyer_name or '-' }}</p>
+                            <p><strong>Address:</strong> {{ invoice.flat.buyer_address or '-' }}</p>
+                            <p><strong>GSTIN:</strong> {{ invoice.flat.buyer_gstin or '-' }}</p>
+                        </div>
 
-<li>Total: {{invoice.data.total_amount}}</li>
+                        {% if invoice.flat.shipped_to_name or invoice.flat.shipped_to_address %}
+                        <div class="invoice-section">
+                            <h3>Shipped To</h3>
+                            {% if invoice.flat.shipped_to_name %}<p><strong>Name:</strong> {{ invoice.flat.shipped_to_name }}</p>{% endif %}
+                            {% if invoice.flat.shipped_to_address %}<p><strong>Address:</strong> {{ invoice.flat.shipped_to_address }}</p>{% endif %}
+                        </div>
+                        {% endif %}
+                    </div>
 
-</ul>
+                    {% if invoice.flat['items'] is defined and invoice.flat['items'] %}
+                    <div class="invoice-section">
+                        <h3>Line Items</h3>
+                        <div class="table-scroll">
+                            <table class="mini-table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Description</th>
+                                        <th>HSN</th>
+                                        <th>Qty</th>
+                                        <th>Unit Price</th>
+                                        <th>Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for item in invoice.flat['items'] %}
+                                    <tr>
+                                        <td>{{ loop.index }}</td>
+                                        <td>{{ item.description or '-' }}</td>
+                                        <td>{{ item.hsn_code or '-' }}</td>
+                                        <td>{{ item.quantity or '-' }}</td>
+                                        <td>{{ item.unit_price or '-' }}</td>
+                                        <td>{{ item.amount or '-' }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    {% endif %}
 
-<a href="/">Back</a>
+                    <div class="info-columns">
+                        <div class="invoice-section">
+                            <h3>Tax &amp; Total</h3>
+                            <p><strong>Subtotal:</strong> {{ invoice.flat.subtotal or '-' }}</p>
+                            <p><strong>CGST:</strong> {{ invoice.flat.cgst or '-' }}</p>
+                            <p><strong>SGST:</strong> {{ invoice.flat.sgst or '-' }}</p>
+                            <p><strong>IGST:</strong> {{ invoice.flat.igst or '-' }}</p>
+                            <p><strong>Total Tax:</strong> {{ invoice.flat.total_tax or '-' }}</p>
+                            <p><strong>Total Amount:</strong> {{ invoice.flat.total_amount or '-' }}</p>
+                        </div>
+
+                        {% if invoice.flat.payment_terms or invoice.flat.due_date or invoice.flat.bank_details %}
+                        <div class="invoice-section">
+                            <h3>Additional</h3>
+                            {% if invoice.flat.payment_terms %}<p><strong>Payment Terms:</strong> {{ invoice.flat.payment_terms }}</p>{% endif %}
+                            {% if invoice.flat.due_date %}<p><strong>Due Date:</strong> {{ invoice.flat.due_date }}</p>{% endif %}
+                            {% if invoice.flat.bank_details %}<p><strong>Bank Details:</strong> {{ invoice.flat.bank_details }}</p>{% endif %}
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            {% if invoice.pages and invoice.pages | length > 0 %}
+            <div class="detail-card">
+                <div class="section-head">
+                    <div>
+                        <p class="eyebrow">Per Page</p>
+                        <h2>Page-wise Data</h2>
+                    </div>
+                </div>
+                <div class="page-tabs">
+                    {% for page in invoice.pages %}
+                    <button class="page-tab {% if loop.first %}active{% endif %}" onclick="showPageTab({{ loop.index0 }})">
+                        Page {{ page.page }}
+                    </button>
+                    {% endfor %}
+                </div>
+
+                {% for page in invoice.pages %}
+                <div class="page-panel" id="page-panel-{{ loop.index0 }}" style="{% if not loop.first %}display:none;{% endif %}">
+                    {% if page.gstin and page.gstin.found %}
+                        <div class="gstin-box gstin-found">
+                            <strong>GSTIN:</strong> {{ page.gstin.gstins | join(', ') }}
+                            {{ '(Valid)' if page.gstin.valid else '(Invalid)' }}
+                        </div>
+                    {% else %}
+                        <div class="gstin-box gstin-absent">GSTIN not present in this page</div>
+                    {% endif %}
+
+                    {% set pd = page.data if page.data is mapping else {} %}
+                    <div class="info-columns">
+                        <div class="invoice-section">
+                            <h3>Basic Info</h3>
+                            <p><strong>Invoice Number:</strong> {{ pd.invoice_number or '-' }}</p>
+                            <p><strong>Invoice Date:</strong> {{ pd.invoice_date or '-' }}</p>
+                        </div>
+                        <div class="invoice-section">
+                            <h3>Vendor</h3>
+                            <p><strong>Name:</strong> {{ pd.vendor_name or '-' }}</p>
+                            <p><strong>Address:</strong> {{ pd.vendor_address or '-' }}</p>
+                            <p><strong>GSTIN:</strong> {{ pd.vendor_gstin or '-' }}</p>
+                        </div>
+                        <div class="invoice-section">
+                            <h3>Buyer</h3>
+                            <p><strong>Name:</strong> {{ pd.buyer_name or '-' }}</p>
+                            <p><strong>Address:</strong> {{ pd.buyer_address or '-' }}</p>
+                            <p><strong>GSTIN:</strong> {{ pd.buyer_gstin or '-' }}</p>
+                        </div>
+                    </div>
+
+                    {% if pd['items'] is defined and pd['items'] %}
+                    <div class="invoice-section">
+                        <h3>Line Items</h3>
+                        <div class="table-scroll">
+                            <table class="mini-table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Description</th>
+                                        <th>HSN</th>
+                                        <th>Qty</th>
+                                        <th>Unit Price</th>
+                                        <th>Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for item in pd['items'] %}
+                                    <tr>
+                                        <td>{{ loop.index }}</td>
+                                        <td>{{ item.description or '-' }}</td>
+                                        <td>{{ item.hsn_code or '-' }}</td>
+                                        <td>{{ item.quantity or '-' }}</td>
+                                        <td>{{ item.unit_price or '-' }}</td>
+                                        <td>{{ item.amount or '-' }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <div class="info-columns">
+                        <div class="invoice-section">
+                            <h3>Tax &amp; Total</h3>
+                            <p><strong>Subtotal:</strong> {{ pd.subtotal or '-' }}</p>
+                            <p><strong>CGST:</strong> {{ pd.cgst or '-' }}</p>
+                            <p><strong>SGST:</strong> {{ pd.sgst or '-' }}</p>
+                            <p><strong>IGST:</strong> {{ pd.igst or '-' }}</p>
+                            <p><strong>Total Tax:</strong> {{ pd.total_tax or '-' }}</p>
+                            <p><strong>Total Amount:</strong> {{ pd.total_amount or '-' }}</p>
+                        </div>
+
+                        {% if pd.payment_terms or pd.due_date or pd.bank_details %}
+                        <div class="invoice-section">
+                            <h3>Additional</h3>
+                            {% if pd.payment_terms %}<p><strong>Payment Terms:</strong> {{ pd.payment_terms }}</p>{% endif %}
+                            {% if pd.due_date %}<p><strong>Due Date:</strong> {{ pd.due_date }}</p>{% endif %}
+                            {% if pd.bank_details %}<p><strong>Bank Details:</strong> {{ pd.bank_details }}</p>{% endif %}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <details class="json-details">
+                        <summary>Raw Extracted JSON</summary>
+                        <pre>{{ page.data | tojson(indent=2) }}</pre>
+                    </details>
+                    <details class="json-details">
+                        <summary>OCR Raw Text</summary>
+                        <pre class="ocr-text">{{ page.ocr_text or 'No text extracted' }}</pre>
+                    </details>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <div class="detail-card download-card">
+                <div class="section-head">
+                    <div>
+                        <p class="eyebrow">Exports</p>
+                        <h2>Download</h2>
+                    </div>
+                </div>
+                <div class="download-actions">
+                    <a href="/download/{{ invoice._id }}/pdf" class="btn btn-primary" download>Download PDF</a>
+                    <button class="btn btn-outline" onclick="showJsonModal()">Download JSON</button>
+                    <a href="/dashboard" class="btn btn-outline">Back to Dashboard</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="json-modal" class="modal-overlay" style="display:none;" onclick="hideJsonModal(event)">
+        <div class="modal-box" onclick="event.stopPropagation()">
+            <h3>Download JSON</h3>
+            <p>This invoice has <strong>{{ invoice.total_pages }}</strong> page(s). How would you like to download?</p>
+            <div class="modal-actions">
+                <a href="/download/{{ invoice._id }}/json" class="btn btn-primary" download>Combined (1 file)</a>
+                {% if invoice.total_pages > 1 %}
+                <a href="/download/{{ invoice._id }}/json-pages" class="btn btn-outline" download>Separate per page (ZIP)</a>
+                {% endif %}
+            </div>
+            {% if invoice.total_pages > 1 %}
+            <div class="modal-actions modal-inline">
+                <p class="modal-hint">Or download individual page:</p>
+                {% for page in invoice.pages %}
+                <a href="/download/{{ invoice._id }}/json-page/{{ page.page }}" class="btn-small" download>Page {{ page.page }}</a>
+                {% endfor %}
+            </div>
+            {% endif %}
+            <button class="btn btn-outline" onclick="hideJsonModal(event)">Cancel</button>
+        </div>
+    </div>
+
+    <script>
+    function showPageTab(index) {
+        document.querySelectorAll('.page-panel').forEach(p => p.style.display = 'none');
+        document.querySelectorAll('.page-tab').forEach(t => t.classList.remove('active'));
+        document.getElementById('page-panel-' + index).style.display = 'block';
+        document.querySelectorAll('.page-tab')[index].classList.add('active');
+    }
+
+    function showJsonModal() {
+        document.getElementById('json-modal').style.display = 'flex';
+    }
+
+    function hideJsonModal(e) {
+        if ((e && e.target && !e.target.closest('.modal-box')) || (e && e.target && e.target.tagName === 'BUTTON')) {
+            document.getElementById('json-modal').style.display = 'none';
+        }
+    }
+    </script>
+</body>
+</html>

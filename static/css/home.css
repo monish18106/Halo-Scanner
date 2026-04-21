@@ -1,0 +1,701 @@
+/* Root Variables */
+:root {
+    --background: 220 20% 4%;
+    --foreground: 210 20% 92%;
+    --card: 220 18% 8%;
+    --card-foreground: 210 20% 92%;
+    --primary: 175 80% 50%;
+    --primary-foreground: 220 20% 4%;
+    --secondary: 220 15% 14%;
+    --secondary-foreground: 210 20% 85%;
+    --muted: 220 15% 12%;
+    --muted-foreground: 215 12% 50%;
+    --accent: 260 70% 60%;
+    --border: 220 15% 16%;
+    --radius: 0.75rem;
+    --glow: 175 80% 50%;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    border-color: hsl(var(--border));
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 20% -20%, hsl(var(--accent) / 0.35), transparent 60%),
+        radial-gradient(circle at 80% 0%, hsl(var(--primary) / 0.35), transparent 45%),
+        hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: "DM Sans", sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.page-glow {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at 30% 20%, hsl(var(--primary) / 0.18), transparent 55%);
+    filter: blur(120px);
+    opacity: 0.55;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.bg-particles {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+    mix-blend-mode: screen;
+}
+
+.bg-particles span {
+    position: absolute;
+    top: -10vh;
+    left: var(--left, 50%);
+    width: clamp(6px, 0.5vw, 10px);
+    height: clamp(6px, 0.5vw, 10px);
+    border-radius: 2px;
+    background: currentColor;
+    opacity: 0;
+    animation: fallSparkle var(--duration, 12s) linear infinite;
+    animation-delay: var(--delay, 0s);
+    filter: drop-shadow(0 0 6px currentColor);
+}
+
+.bg-particles span[data-tone="gold"] {
+    color: #f5c46b;
+    background: linear-gradient(135deg, #fff3c1, #f5b041, #c38f1a);
+}
+
+.bg-particles span[data-tone="aqua"] {
+    color: #00d9ff;
+    background: linear-gradient(135deg, #d0ffff, #5ae1ff, #0099ff);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: "Space Grotesk", sans-serif;
+}
+
+/* Utilities */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.text-gradient {
+    background: linear-gradient(to right, hsl(var(--primary)), hsl(var(--accent)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.text-primary {
+    color: hsl(var(--primary));
+}
+
+.hidden-mobile {
+    display: flex;
+}
+
+@media (max-width: 768px) {
+    .hidden-mobile {
+        display: none;
+    }
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scanLine {
+    0% { top: 0%; }
+    100% { top: 100%; }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+}
+
+@keyframes particleGlow {
+    0%, 100% { 
+        box-shadow: 0 0 4px rgba(0, 217, 255, 1), 0 0 8px rgba(0, 217, 255, 0.8), 0 0 12px rgba(0, 217, 255, 0.6);
+        transform: scale(1);
+    }
+    50% {
+        box-shadow: 0 0 8px rgba(0, 217, 255, 1), 0 0 16px rgba(0, 217, 255, 0.8), 0 0 20px rgba(0, 217, 255, 0.6);
+        transform: scale(1.2);
+    }
+}
+
+@keyframes fallSparkle {
+    0% {
+        transform: translate3d(0, -20vh, 0) rotate(45deg) scale(0.6);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    100% {
+        transform: translate3d(0, 120vh, 0) rotate(90deg) scale(1.05);
+        opacity: 0;
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+    opacity: 0;
+}
+
+.fade-in-delay {
+    animation: fadeIn 1s ease-out;
+}
+
+/* Navbar */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    background: hsl(var(--card)) / 60%;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid hsl(var(--border)) / 30%;
+    animation: slideDown 0.6s ease-out;
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+}
+
+.navbar-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 2rem;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 1.65rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: hsl(var(--foreground));
+    text-decoration: none;
+}
+
+.logo-icon {
+    width: 2.8rem;
+    height: 2.8rem;
+    color: hsl(var(--primary));
+}
+
+.skull-logo {
+    filter: drop-shadow(0 0 8px hsl(var(--primary) / 0.6));
+}
+
+.nav-links {
+    gap: 2rem;
+    font-size: 0.875rem;
+}
+
+.nav-links a {
+    color: hsl(var(--muted-foreground));
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: hsl(var(--foreground));
+}
+
+/* Hero Section */
+.hero-section {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding-top: 140px;
+    padding-bottom: 100px;
+    margin-top: 0;
+}
+
+.hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image: 
+        linear-gradient(hsl(var(--border)) / 0.3, transparent),
+        linear-gradient(90deg, hsl(var(--border)) / 0.3, transparent);
+    background-size: 60px 60px;
+    opacity: 0.4;
+}
+
+.hero-bg-logo {
+    position: absolute;
+    top: 25%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+.hero-glow {
+    position: absolute;
+    top: 33%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 800px;
+    height: 600px;
+    background: hsl(var(--primary)) / 5%;
+    border-radius: 50%;
+    filter: blur(120px);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    max-width: 64rem;
+    margin: 0 auto;
+    text-align: center;
+    padding: 0 1.5rem;
+}
+
+.hero-badge {
+    display: inline-block;
+    padding: 0.375rem 1rem;
+    border-radius: 9999px;
+    border: 1px solid hsl(var(--primary)) / 30%;
+    color: hsl(var(--primary));
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-bottom: 2rem;
+    box-shadow: 0 0 20px -5px hsl(var(--primary) / 0.3%), inset 0 0 20px -10px hsl(var(--primary) / 0.1%);
+}
+
+.hero-title {
+    font-size: 3rem;
+    font-weight: bold;
+    line-height: 0.95;
+    margin-bottom: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .hero-title {
+        font-size: 4.5rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .hero-title {
+        font-size: 5rem;
+    }
+}
+
+.hero-description {
+    font-size: 1.125rem;
+    color: hsl(var(--muted-foreground));
+    max-width: 42rem;
+    margin: 0 auto 2.5rem;
+}
+
+.hero-image-wrapper {
+    margin-top: 5rem;
+    max-width: 56rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-image {
+    position: relative;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 0 20px -5px hsl(var(--primary) / 0.3%), inset 0 0 20px -10px hsl(var(--primary) / 0.1%);
+    isolation: isolate;
+    background:
+        radial-gradient(circle at 25% 25%, hsl(var(--primary) / 0.25), transparent 60%),
+        radial-gradient(circle at 80% 80%, hsl(var(--accent) / 0.25), transparent 55%),
+        hsl(var(--card));
+}
+
+.invoice-img {
+    width: 100%;
+    border-radius: 1rem;
+    display: block;
+    mix-blend-mode: screen;
+    filter: brightness(1.25) contrast(1.08) saturate(1.05);
+    opacity: 0.92;
+}
+
+.hero-image::after {
+    content: '';
+    position: absolute;
+    inset: -10%;
+    background: radial-gradient(circle at 50% 20%, rgba(255, 255, 255, 0.25), transparent 60%);
+    mix-blend-mode: screen;
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+.scan-line {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.scan-line::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(to right, transparent, hsl(var(--primary)), transparent);
+    animation: scanLine 2s ease-in-out infinite alternate;
+    opacity: 0.6;
+}
+
+/* Buttons */
+.btn {
+    padding: 0.875rem 2rem;
+    border-radius: 0.5rem;
+    border: none;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-primary {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+}
+
+.btn-primary:hover {
+    opacity: 0.9;
+    transform: scale(1.05);
+}
+
+.btn-dashboard {
+    position: relative;
+    padding: 1rem 3rem;
+    border-radius: 1rem;
+    font-size: 1.125rem;
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    border: 1px solid hsl(var(--primary));
+    overflow: visible;
+    z-index: 50;
+}
+
+.btn-dashboard:hover {
+    background: rgba(0, 217, 255, 0.1);
+    color: hsl(var(--primary));
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 20px rgba(0, 217, 255, 0.6), inset 0 0 20px rgba(0, 217, 255, 0.2);
+}
+
+.btn-icon {
+    animation: slideInOut 1.5s infinite;
+}
+
+@keyframes slideInOut {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(4px); }
+}
+
+/* Features Section */
+.features-section {
+    position: relative;
+    padding: 8rem 0;
+}
+
+.features-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent, hsl(var(--primary)) / 2%, transparent);
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 4rem;
+    position: relative;
+    z-index: 10;
+}
+
+.section-title h2 {
+    font-size: 2.25rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+@media (min-width: 768px) {
+    .section-title h2 {
+        font-size: 3rem;
+    }
+}
+
+.section-title p {
+    color: hsl(var(--muted-foreground));
+    font-size: 1.125rem;
+    max-width: 42rem;
+    margin: 0 auto;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(280px, 1fr));
+    gap: 2.5rem;
+    position: relative;
+    z-index: 10;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.feature-card {
+    background: hsl(var(--card)) / 60%;
+    backdrop-filter: blur(10px);
+    border: 1px solid hsl(var(--border)) / 50%;
+    border-radius: 1rem;
+    padding: 2rem;
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+    border-color: hsl(var(--primary)) / 30%;
+}
+
+.feature-icon {
+    width: 3rem;
+    height: 3rem;
+    background: hsl(var(--primary)) / 10%;
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+    transition: background 0.3s ease;
+}
+
+.feature-card:hover .feature-icon {
+    background: hsl(var(--primary)) / 20%;
+}
+
+.feature-icon svg {
+    width: 1.5rem;
+    height: 1.5rem;
+    color: hsl(var(--primary));
+}
+
+.feature-card h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.feature-card p {
+    color: hsl(var(--muted-foreground));
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+
+/* How It Works Section */
+.how-section {
+    padding: 8rem 0;
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    max-width: 80rem;
+    margin: 0 auto;
+}
+
+.step-card {
+    position: relative;
+    text-align: center;
+}
+
+.step-icon {
+    width: 5rem;
+    height: 5rem;
+    background: hsl(var(--secondary));
+    border: 1px solid hsl(var(--border));
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    position: relative;
+}
+
+.step-icon svg {
+    width: 2rem;
+    height: 2rem;
+    color: hsl(var(--primary));
+}
+
+.step-number {
+    position: absolute;
+    top: -1rem;
+    right: -1rem;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    font-size: 0.75rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Space Grotesk", sans-serif;
+}
+
+.step-card h3 {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 0.75rem;
+}
+
+.step-card p {
+    color: hsl(var(--muted-foreground));
+    line-height: 1.6;
+}
+
+.step-card::after {
+    content: '';
+    position: absolute;
+    top: 2.5rem;
+    left: calc(100% - 1rem);
+    width: calc(100% - 3rem);
+    height: 1px;
+    border-top: 1px dashed hsl(var(--primary)) / 30%;
+    display: none;
+}
+
+@media (min-width: 768px) {
+    .step-card:not(:last-child)::after {
+        display: block;
+    }
+}
+
+/* Dashboard Section */
+.dashboard-section {
+    padding: 5rem 0;
+    position: relative;
+    scroll-margin-top: 100px;
+}
+
+.dashboard-content {
+    text-align: center;
+    position: relative;
+}
+
+.particles-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 40;
+}
+
+.particle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: radial-gradient(circle at 30% 30%, rgba(0, 217, 255, 1), rgba(0, 217, 255, 0.6));
+    border-radius: 50%;
+    box-shadow: 
+        0 0 4px rgba(0, 217, 255, 1),
+        0 0 8px rgba(0, 217, 255, 0.8),
+        0 0 12px rgba(0, 217, 255, 0.6),
+        inset -1px -1px 2px rgba(255, 255, 255, 0.3),
+        inset 1px 1px 2px rgba(0, 217, 255, 0.2);
+    animation: particleGlow 0.6s infinite;
+}
+
+/* Intersection Observer Animation Utilities */
+.fade-in-up.visible {
+    animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .section-title h2 {
+        font-size: 1.875rem;
+    }
+
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .step-card::after {
+        display: none !important;
+    }
+
+    .nav-links {
+        gap: 1rem;
+    }
+}
